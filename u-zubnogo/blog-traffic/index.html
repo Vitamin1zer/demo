@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Трафик статей блога — уЗубного</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <span class="brand"><span class="brand-mark" aria-hidden="true"></span>уЗубного</span>
+      <span class="source">Яндекс Метрика</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <h1>Трафик статей блога</h1>
+      <p>Визиты по страницам входа, помесячно</p>
+    </div>
+
+    <noscript><p class="notice">Для фильтров и графика включите JavaScript.</p></noscript>
+    <p class="notice" id="data-error" role="alert" hidden></p>
+
+    <div id="dashboard" hidden>
+      <section class="filters" aria-label="Фильтры отчёта">
+        <div class="date-filters">
+          <label class="select-field">С
+            <select id="month-from" aria-label="Начальный месяц"></select>
+          </label>
+          <label class="select-field">По
+            <select id="month-to" aria-label="Конечный месяц"></select>
+          </label>
+          <button type="button" id="reset-period" class="reset">Весь период</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Тип трафика">
+          <button type="button" data-metric="visits" aria-pressed="true">Все визиты</button>
+          <button type="button" data-metric="organic" aria-pressed="false">Из поиска</button>
+        </div>
+      </section>
+
+      <section class="panel chart-panel" aria-labelledby="chart-heading">
+        <div class="section-head">
+          <h2 id="chart-heading" tabindex="-1">Визиты по месяцам</h2>
+          <label class="select-field article-field">
+            <span class="sr-only">Статья на графике</span>
+            <select id="article-select"></select>
+          </label>
+        </div>
+
+        <dl class="metrics">
+          <div>
+            <dt id="total-label">Видимые визиты за период</dt>
+            <dd id="period-total">—</dd>
+          </div>
+          <div>
+            <dt>Пик по видимым данным</dt>
+            <dd id="period-peak">—</dd>
+          </div>
+          <div>
+            <dt id="context-label">Статей с учтёнными визитами</dt>
+            <dd id="context-value">—</dd>
+          </div>
+        </dl>
+
+        <div class="chart-scroll" tabindex="0" aria-label="График, на узком экране прокручивается по горизонтали">
+          <div class="chart" id="chart" aria-label="Помесячные визиты"></div>
+        </div>
+        <p class="chart-insight" id="chart-insight" aria-live="polite"></p>
+        <p class="chart-note" id="period-note" hidden>Итог за весь период — отдельный отчёт; часть помесячных значений скрыта.</p>
+      </section>
+
+      <section class="panel article-panel" aria-labelledby="articles-heading">
+        <div class="section-head">
+          <h2 id="articles-heading">Статьи <span id="article-count" class="count"></span></h2>
+          <label class="search-field">
+            <span class="sr-only">Поиск статьи</span>
+            <input id="article-search" type="search" placeholder="Название или адрес статьи" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><button type="button" data-sort="title">Статья</button></th>
+                <th scope="col" aria-sort="descending"><button type="button" data-sort="total">Визиты</button></th>
+                <th scope="col"><button type="button" data-sort="peak" title="Пик по видимым данным">Пик</button></th>
+              </tr>
+            </thead>
+            <tbody id="article-rows"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="empty-search" hidden>Статьи не найдены.</p>
+      </section>
+
+      <footer class="footnote">
+        <p>—: нет строки в отчёте Метрики; не означает ноль. ≥: учтены только видимые значения.</p>
+        <p id="source-note" hidden></p>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
